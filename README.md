@@ -1,18 +1,43 @@
-# DBT Learning Repository
+# DBT Learning Repository – Parking Violations (Medallion Architecture)
 
-This repository contains my hands-on learning, practice work, and examples related to **dbt (data build tool)** and modern data engineering concepts. The goal of this repo is to build a strong understanding of dbt project structure, modeling best practices, and analytics engineering workflows.
+This repository contains my hands-on work using **dbt Core** to design and implement a **medallion architecture (Bronze, Silver, Gold)** for a **Parking Violations dataset**. The project focuses on applying analytics engineering best practices to transform raw data into clean, analytics-ready models.
 
 ---
 
-## 📌 Purpose of This Repository
+## 📌 Project Overview
 
-* Practice dbt fundamentals and advanced concepts
-* Understand real-world dbt project structure
-* Build and test models locally using dbt
-* Experiment with analytics engineering patterns
-* Maintain a clean, version-controlled learning repo
+The goal of this project is to:
 
-This repository is primarily for **learning and personal development**.
+* Build a dbt Core project from scratch
+* Apply **medallion architecture** principles using dbt models
+* Transform raw parking violations data into curated analytical tables
+* Practice real-world dbt workflows, testing, and documentation
+
+This is a **learning-focused project**, designed to mirror production-style dbt implementations.
+
+---
+
+## 🏗️ Architecture – Medallion Pattern
+
+The project follows a standard medallion architecture:
+
+### 🥉 Bronze Layer (Raw)
+
+* Ingests raw parking violations data
+* Minimal transformations
+* Preserves source structure and data fidelity
+
+### 🥈 Silver Layer (Cleaned & Standardized)
+
+* Data cleansing and standardization
+* Type casting and normalization
+* Deduplication and basic business logic
+
+### 🥇 Gold Layer (Analytics / Business Models)
+
+* Aggregated and analytics-ready tables
+* Business-friendly naming and metrics
+* Designed for BI, reporting, and downstream analytics
 
 ---
 
@@ -21,58 +46,72 @@ This repository is primarily for **learning and personal development**.
 ```
 DBT/
 │
-├── models/            # dbt models (staging, intermediate, marts)
-├── tests/             # dbt tests
-├── macros/            # Custom dbt macros
-├── seeds/             # Seed data files
-├── snapshots/         # dbt snapshots
-├── analyses/          # Ad-hoc analyses
-├── dbt_project.yml    # dbt project configuration
-├── packages.yml      # dbt packages
-├── README.md          # Project documentation
+├── models/
+│   ├── bronze/         # Raw source models
+│   ├── silver/         # Cleaned and standardized models
+│   ├── gold/           # Analytics and reporting models
+│
+├── tests/              # dbt tests
+├── macros/             # Custom dbt macros
+├── seeds/              # Seed data (if applicable)
+├── snapshots/          # Snapshots (if used)
+├── analyses/           # Ad-hoc analyses
+├── dbt_project.yml     # dbt project configuration
+├── packages.yml       # dbt packages
+├── README.md           # Project documentation
 ```
 
-> Note: Some folders such as `.venv`, `.vscode`, or `.devcontainer` are intentionally excluded or created locally as needed.
+> Note: Local-only folders such as `.venv`, `.vscode`, or `.devcontainer` are intentionally excluded from version control.
 
 ---
 
 ## 🛠️ Tools & Technologies
 
-* **dbt (data build tool)**
+* **dbt Core (v1.6.1)**
+* **dbt-duckdb (v1.6.0)**
+* **DuckDB (v0.9.0)**
 * **SQL**
-* **Python** (for setup, automation, and validation)
+* **Python** (local setup and automation)
 * **Git & GitHub** for version control
-* **MacOS / PyCharm** for local development
+* **PyCharm** for development
 
 ---
 
-## 🚀 How This Repo Was Created
+## 🚀 Project Setup (Local)
 
-* Cloned a public dbt learning repository for reference
-* Copied relevant files and folder structure into this repo
-* Customized and organized content for personal learning
-* Pushed changes to a separate branch for clean version control
+### Python Environment
 
-All content is used for **educational purposes only**.
+This project uses the following versions:
 
----
-
-## ⚙️ Local Setup (Optional)
+* `dbt-core==1.6.1`
+* `dbt-duckdb==1.6.0`
+* `duckdb==0.9.0`
 
 Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+
+pip install dbt-core==1.6.1
+pip install dbt-duckdb==1.6.0
+pip install duckdb==0.9.0
 ```
 
-Install dependencies (if applicable):
+Validate dbt installation:
+
+```bashbash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies (if required):
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Initialize dbt:
+Initialize and validate dbt:
 
 ```bash
 dbt debug
@@ -82,22 +121,30 @@ dbt test
 
 ---
 
+## 📊 Dataset
+
+* **Parking Violations Data**
+* Used for learning data modeling, transformations, and analytics design
+* Structured to simulate real-world data engineering scenarios
+
+---
+
 ## 📖 Learning Focus Areas
 
-* dbt project structure and best practices
-* Source freshness and testing
+* dbt Core project setup and configuration
+* Medallion architecture implementation
+* Source definitions and testing
 * Incremental models
-* Snapshots and slowly changing dimensions
-* Macros and reusable logic
+* Data quality and validation
 * Documentation and lineage
 
 ---
 
 ## 🔖 Notes
 
-* This is a **learning repository**, not a production project
-* Commit history reflects learning progress
-* Folder structure may evolve over time
+* This repository is for **personal learning and practice**
+* Not intended for production use
+* Structure and models will evolve as learning progresses
 
 ---
 
@@ -110,4 +157,4 @@ Data Engineer | Analytics Engineering Learner
 
 ## 📄 Disclaimer
 
-This repository is for personal learning and practice. Any referenced external material is used solely for educational purposes.
+This project is built for educational purposes only. Any external references or datasets are used solely for learning and practice.
